@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заряди лампочку</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .lamp {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, yellow 0%, transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px yellow;
+            opacity: 0.2;
+            transition: opacity 0.3s, box-shadow 0.3s;
+        }
+        .charged {
+            opacity: 1;
+            box-shadow: 0 0 50px yellow, 0 0 100px yellow;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background: gold;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        .counter {
+            margin-top: 15px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lamp" class="lamp"></div>
+    <button onclick="chargeLamp()">🔋 Зарядить</button>
+    <div class="counter">Заряд: <span id="count">0</span>/10</div>
+
+    <script>
+        let charge = 0;
+        const lamp = document.getElementById("lamp");
+        const countDisplay = document.getElementById("count");
+
+        function chargeLamp() {
+            if (charge < 10) {
+                charge++;
+                countDisplay.textContent = charge;
+                lamp.style.opacity = 0.2 + (charge / 10) * 0.8;
+            }
+            if (charge === 10) {
+                lamp.classList.add("charged");
+            }
+        }
+    </script>
+
+</body>
+</html>
